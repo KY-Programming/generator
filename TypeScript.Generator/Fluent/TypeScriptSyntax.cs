@@ -20,4 +20,10 @@ public class TypeScriptSyntax : ITypeScriptSyntax
         TypeScriptOptions typeScriptOptions = this.options.Get<TypeScriptOptions>();
         typeScriptOptions.NoIndex = true;
     }
+
+    public void NoTemporal(bool value = true)
+    {
+        TypeScriptOptions typeScriptOptions = this.options.Get<TypeScriptOptions>();
+        typeScriptOptions.Temporal = !value;
+    }
 }

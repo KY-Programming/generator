@@ -101,6 +101,8 @@ public class AspDotNetControllerReader
                 action.Name = actionTypes.Count == 1 ? method.Name : $"{actionType.Key}{method.Name.FirstCharToUpper()}";
                 action.ReturnType = this.modelReader.Read(methodOptions.ReturnType, methodOptions) ?? this.modelReader.Read(returnType, methodOptions);
                 action.ReturnsFile = returnsFile;
+                // A string is the only result ASP.NET writes as it is, everything else is serialized to JSON
+                action.ReturnsText = returnType is { Namespace: "System", Name: "String" };
                 action.Route = actionType.Value ?? methodAspOptions.Route;
                 if (action.Route?.Contains(":") ?? false)
                 {

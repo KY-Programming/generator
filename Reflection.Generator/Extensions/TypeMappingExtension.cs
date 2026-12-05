@@ -53,6 +53,11 @@ public static class TypeMappingExtension
                    .From("System.Byte").To("number").Nullable().FromSystem().Default(Code.Instance.Number(0))
                    .From("System.SByte").To("number").Nullable().FromSystem().Default(Code.Instance.Number(0))
                    .From("System.Char").To("number").Nullable().FromSystem().Default(Code.Instance.Number(0))
+                   // Temporal entries first: they apply wherever TypeScriptOptions.Temporal is active, the string entries below everywhere else
+                   .From("System.DateOnly").To(TemporalTypes.PlainDate).When<TypeScriptOptions>(options => options.Temporal).Nullable().FromSystem()
+                   .Default(null, Code.Instance.New(Code.Instance.Type(TemporalTypes.PlainDate), Code.Instance.Number(1), Code.Instance.Number(1), Code.Instance.Number(1)))
+                   .From("System.TimeOnly").To(TemporalTypes.PlainTime).When<TypeScriptOptions>(options => options.Temporal).Nullable().FromSystem()
+                   .Default(null, Code.Instance.New(Code.Instance.Type(TemporalTypes.PlainTime)))
                    .From("System.DateOnly").To("string").Nullable().FromSystem().Default(null, Code.Instance.String("0001-01-01"))
                    .From("System.DateTime").To("Date").Nullable().FromSystem().Default(Code.Instance.New(Code.Instance.Type("Date"), Code.Instance.Number(0)))
                    .From("System.DateTimeOffset").To("string").Nullable().FromSystem().Default(null, Code.Instance.String("0001-01-01T00:00:00+00:00"))

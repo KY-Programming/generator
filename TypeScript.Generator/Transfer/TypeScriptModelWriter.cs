@@ -50,7 +50,7 @@ public class TypeScriptModelWriter : ModelWriter
             fieldTemplate.DefaultValue = member.Type?.Default?.Clone();
             if (fieldTemplate.DefaultValue == null && model.Language != null && fieldOptions.Language != null && member.Type != null)
             {
-                fieldTemplate.DefaultValue = this.TypeMapping.GetStrictDefault(model.Language, fieldOptions.Language, member.Type.Original ?? member.Type);
+                fieldTemplate.DefaultValue = this.TypeMapping.GetStrictDefault(model.Language, fieldOptions.Language, member.Type.Original ?? member.Type, this.Options, fieldOptions);
             }
         }
         return fieldTemplate;

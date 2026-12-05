@@ -65,4 +65,10 @@ internal class TypeMappingSyntax : ITypeMappingMapSyntax, ITypeMappingFromSyntax
         this.entry.StrictDefault = strictDefaultCode;
         return this;
     }
+
+    ITypeMappingTypeOrToDetailsSyntax ITypeMappingTypeOrToDetailsSyntax.When<TOptions>(Func<TOptions, bool> condition)
+    {
+        this.entry.Condition = (options, scope) => condition(options.Get<TOptions>(scope));
+        return this;
+    }
 }

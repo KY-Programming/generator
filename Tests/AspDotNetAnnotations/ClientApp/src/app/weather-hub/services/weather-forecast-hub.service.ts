@@ -32,6 +32,8 @@ export class WeatherForecastHubService {
     public readonly status$: Observable<ConnectionStatus> = this.statusSubject.asObservable();
     private readonly updatedSubject: Subject<WeatherForecast[]> = new Subject<WeatherForecast[]>();
     public readonly updated$: Observable<WeatherForecast[]> = this.updatedSubject.asObservable();
+    private readonly dayChangedSubject: Subject<Temporal.PlainDate> = new Subject<Temporal.PlainDate>();
+    public readonly dayChanged$: Observable<Temporal.PlainDate> = this.dayChangedSubject.asObservable();
 
     // Connects to the hub via given serviceUrl.
     // Automatically reconnects on connection loss.
@@ -75,7 +77,12 @@ export class WeatherForecastHubService {
             return subject;
         };
         hubConnection.on("Updated", (forecast: WeatherForecast[]) => {
+            forecast?.forEach(m => this.convertWeatherForecastDate(m));
             this.updatedSubject.next(forecast);
+        });
+        hubConnection.on("DayChanged", (day: Temporal.PlainDate) => {
+            day = this.convertPlainDate(day);
+            this.dayChangedSubject.next(day);
         });
         hubConnection.onclose(() => {
             if (! this.isClosed) {
@@ -105,6 +112,25 @@ export class WeatherForecastHubService {
             subject.complete();
         }, error => subject.error(error));
         return subject;
+    }
+
+    private convertDate(value: string | Date): Date
+    private convertDate(value: string | Date | undefined): Date | undefined
+    private convertDate(value: string | Date | undefined): Date | undefined {
+        return value === "0001-01-01T00:00:00" ? new Date("0001-01-01T00:00:00Z") : typeof(value) === "string" ? new Date(value) : value;
+    }
+
+    private convertPlainDate(value: string | Temporal.PlainDate): Temporal.PlainDate
+    private convertPlainDate(value: string | Temporal.PlainDate | undefined): Temporal.PlainDate | undefined
+    private convertPlainDate(value: string | Temporal.PlainDate | undefined): Temporal.PlainDate | undefined {
+        return typeof(value) === "string" ? Temporal.PlainDate.from(value) : value;
+    }
+
+    public convertWeatherForecastDate(model?: WeatherForecast): void {
+        if (!model) {
+            return;
+        }
+        model.date = this.convertDate(model.date) ?? model.date;
     }
 }
 

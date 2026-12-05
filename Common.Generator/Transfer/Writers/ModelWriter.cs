@@ -91,7 +91,7 @@ public class ModelWriter : TransferWriter, ITransferWriter
         }
         if (model.Language != null && modelOptions.Language != null)
         {
-            this.MapType(model.Language, modelOptions.Language, model);
+            this.MapType(model.Language, modelOptions.Language, model, modelOptions);
         }
         if (model.FromSystem)
         {
@@ -214,7 +214,7 @@ public class ModelWriter : TransferWriter, ITransferWriter
         GeneratorOptions modelOptions = this.Options.Get<GeneratorOptions>(model);
         if (model.BasedOn != null && model.Language != null && modelOptions.Language != null)
         {
-            this.MapType(model.Language, modelOptions.Language, model.BasedOn);
+            this.MapType(model.Language, modelOptions.Language, model.BasedOn, modelOptions);
         }
 
         bool isInterface = this.IsInterface(model, modelOptions);
@@ -247,7 +247,7 @@ public class ModelWriter : TransferWriter, ITransferWriter
         {
             if (model.Language != null && modelOptions.Language != null)
             {
-                this.MapType(model.Language, modelOptions.Language, interFace);
+                this.MapType(model.Language, modelOptions.Language, interFace, modelOptions);
             }
             if (interFace.Name == model.Name)
             {

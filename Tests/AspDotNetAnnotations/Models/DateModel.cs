@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using KY.Generator;
 
 namespace AspDotNetAnnotations.Models
 {
@@ -37,5 +38,18 @@ namespace AspDotNetAnnotations.Models
     public class DateModelWrapperListWrapper
     {
         public List<DateModelWrapper> List { get; set; } = new List<DateModelWrapper> { new DateModelWrapper() };
+    }
+
+    public class TemporalModel
+    {
+        public DateOnly Day { get; set; } = DateOnly.FromDateTime(DateTime.Now);
+        public TimeOnly Time { get; set; } = TimeOnly.FromDateTime(DateTime.Now);
+        public DateOnly? OptionalDay { get; set; }
+        public List<DateOnly> Days { get; set; } = new List<DateOnly>();
+        public DateTime Moment { get; set; } = DateTime.Now;
+        public DateModel Model { get; set; } = new DateModel();
+
+        [GenerateProperty(Type = typeof(string))]
+        public DateOnly DayAsString { get; set; }
     }
 }

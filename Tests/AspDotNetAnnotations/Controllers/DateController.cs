@@ -110,5 +110,66 @@ namespace AspDotNetAnnotations.Controllers
         [HttpPost("[action]")]
         public void Post(DateTime date)
         { }
+
+        [HttpGet("[action]")]
+        public DateOnly GetDateOnly()
+        {
+            return DateOnly.FromDateTime(DateTime.Now);
+        }
+
+        [HttpGet("[action]")]
+        public TimeOnly GetTimeOnly()
+        {
+            return TimeOnly.FromDateTime(DateTime.Now);
+        }
+
+        [HttpGet("[action]")]
+        public DateOnly? GetNullableDateOnly()
+        {
+            return null;
+        }
+
+        [HttpGet("[action]")]
+        public List<DateOnly> GetDateOnlyList()
+        {
+            return new List<DateOnly> { this.GetDateOnly() };
+        }
+
+        [HttpGet("[action]/{date}")]
+        public DateOnly GetNextDay(DateOnly date)
+        {
+            return date.AddDays(1);
+        }
+
+        [HttpGet("[action]")]
+        public TimeOnly GetLater(TimeOnly time)
+        {
+            return time.AddHours(1);
+        }
+
+        [HttpGet("[action]")]
+        public TemporalModel GetTemporal()
+        {
+            return new TemporalModel();
+        }
+
+        [HttpGet("[action]")]
+        public List<TemporalModel> GetTemporalList()
+        {
+            return new List<TemporalModel> { new TemporalModel() };
+        }
+
+        [HttpPost("[action]")]
+        public TemporalModel PostTemporal(TemporalModel model)
+        {
+            return model;
+        }
+
+        [HttpGet("[action]")]
+        [GenerateMethod(Type = typeof(string))]
+        public DateOnly GetDateOnlyAsString()
+        {
+            return this.GetDateOnly();
+        }
     }
 }

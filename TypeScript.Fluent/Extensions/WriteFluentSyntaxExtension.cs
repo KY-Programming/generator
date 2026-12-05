@@ -30,6 +30,21 @@ public static class WriteFluentSyntaxExtension
     }
 
     /// <summary>
+    /// Generates DateOnly and TimeOnly as string instead of Temporal.PlainDate and Temporal.PlainTime. By default the
+    /// generated code uses the global Temporal
+    /// </summary>
+    /// <param name="value">Set to false to switch back to Temporal</param>
+    public static IWriteFluentSyntax NoTemporal(this IWriteFluentSyntax syntax, bool value = true)
+    {
+        IReadFluentSyntaxInternal internalSyntax = (IReadFluentSyntaxInternal)syntax;
+        // The syntax has to run on the resolver of the fluent chain - a new command scope would come with its own
+        // Options and the option set here would never reach the commands.
+        ITypeScriptSyntax typeScriptSyntax = internalSyntax.Resolver.Get<ISyntaxResolver>().Create<ITypeScriptSyntax>(internalSyntax.Resolver);
+        typeScriptSyntax.NoTemporal(value);
+        return syntax;
+    }
+
+    /// <summary>
     /// Writes all models (POCOs) from all previous read actions as plain TypeScript to the output
     /// </summary>
     public static IWriteFluentSyntax TypeScriptModel(this IWriteFluentSyntax syntax, Action<ITypeScriptModelSyntax>? action = null)

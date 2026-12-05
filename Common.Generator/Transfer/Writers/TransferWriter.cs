@@ -72,6 +72,20 @@ public abstract class TransferWriter : Codeable
         type.Generics.ForEach(x => this.MapType(fromLanguage, toLanguage, x.Type));
     }
 
+    /// <summary>
+    /// Maps the type with the options of the given scope - the member, parameter or service the type belongs to.
+    /// Mapping entries with a condition (e.g. one that a member can opt out of) are decided by these options
+    /// </summary>
+    protected virtual void MapType(ILanguage fromLanguage, ILanguage toLanguage, TypeTransferObject type, OptionsBase scope)
+    {
+        if (type == null)
+        {
+            return;
+        }
+        this.TypeMapping.Get(fromLanguage, toLanguage, type, this.Options, scope);
+        type.Generics.ForEach(x => this.MapType(fromLanguage, toLanguage, x.Type, scope));
+    }
+
     protected virtual ICodeFragment? DefaultValue(ILanguage fromLanguage, ILanguage toLanguage, TypeTransferObject type)
     {
         return this.TypeMapping.GetStrictDefault(fromLanguage, toLanguage, type);
@@ -82,7 +96,7 @@ public abstract class TransferWriter : Codeable
         GeneratorOptions fieldOptions = this.Options.Get<GeneratorOptions>(member);
         if (model.Language != null && fieldOptions.Language != null)
         {
-            this.MapType(model.Language, fieldOptions.Language, member.Type);
+            this.MapType(model.Language, fieldOptions.Language, member.Type, fieldOptions);
         }
         this.CheckReferencedType(model, member, member.Type, fieldOptions);
         this.AddUsing(member.Type, classTemplate, fieldOptions);
@@ -110,7 +124,7 @@ public abstract class TransferWriter : Codeable
         GeneratorOptions propertyOptions = this.Options.Get<GeneratorOptions>(member);
         if (model.Language != null && propertyOptions.Language != null)
         {
-            this.MapType(model.Language, propertyOptions.Language, member.Type);
+            this.MapType(model.Language, propertyOptions.Language, member.Type, propertyOptions);
         }
         PropertyTemplate propertyTemplate = classTemplate.AddProperty(this.FormatPropertyName(member, propertyOptions), member.Type.ToTemplate());
         propertyTemplate.HasGetter = canRead;
@@ -218,7 +232,7 @@ public abstract class TransferWriter : Codeable
         }
         if (value is TypeTransferObject typeTransferObject)
         {
-            this.MapType(model.Language, memberOptions.Language, typeTransferObject);
+            this.MapType(model.Language, memberOptions.Language, typeTransferObject, memberOptions);
             if (typeTransferObject.Name == "Array")
             {
                 return Code.Local("[]");

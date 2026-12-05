@@ -8,6 +8,7 @@ namespace AspDotNetAnnotations.Hubs;
 public interface IWeatherForecastHub
 {
     Task Updated(IList<WeatherForecast> forecast);
+    Task DayChanged(DateOnly day);
 }
 
 /// <summary>

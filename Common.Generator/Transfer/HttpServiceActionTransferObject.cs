@@ -20,6 +20,12 @@ namespace KY.Generator.Transfer
         /// </summary>
         public bool ReturnsFile { get; set; }
 
+        /// <summary>
+        /// The action answers with plain text instead of JSON, e.g. ASP.NET writes a returned string as it is. Describes
+        /// what the backend sends - a return type set via [GenerateMethod(Type = ...)] does not change it
+        /// </summary>
+        public bool ReturnsText { get; set; }
+
         public HttpServiceActionTransferObject()
         {
             this.Parameters = new List<HttpServiceActionParameterTransferObject>();

@@ -15,7 +15,9 @@ public class TypeScriptOptionsFactory : IOptionsFactory, IConfigurableOptionsFac
         SettingsOption.For<TypeScriptOptions, bool>("noIndex", false, "Do not write an index.ts next to the generated files",
                                                   (options, value) => options.NoIndex = value, options => options.NoIndex),
         SettingsOption.For<TypeScriptOptions, bool>("strict", true, "Generate code that is valid for the strict mode of TypeScript",
-                                                  (options, value) => options.Strict = value, options => options.Strict)
+                                                  (options, value) => options.Strict = value, options => options.Strict),
+        SettingsOption.For<TypeScriptOptions, bool>("temporal", true, "Generate DateOnly and TimeOnly as Temporal.PlainDate and Temporal.PlainTime instead of string",
+                                                  (options, value) => options.Temporal = value, options => options.Temporal)
     ];
 
     public bool CanCreate(Type optionsType)
@@ -56,6 +58,9 @@ public class TypeScriptOptionsFactory : IOptionsFactory, IConfigurableOptionsFac
                     break;
                 case GenerateForceIndexAttribute:
                     options.ForceIndex = true;
+                    break;
+                case GenerateNoTemporalAttribute noTemporalAttribute:
+                    options.Temporal = !noTemporalAttribute.NoTemporal;
                     break;
             }
         }

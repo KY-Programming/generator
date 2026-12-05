@@ -90,13 +90,13 @@ public class AngularServiceWriter : TransferWriter
                          .WithCode(Code.This().Field(httpField).Assign(Code.Local("http")).Close())
                          .WithCode(Code.This().Property(serviceUrlProperty).Assign(Code.Local("document").Property("baseURI").NullCoalescing(Code.String(string.Empty).Close())));
 
-            List<MethodTemplate> convertDateMethods = new();
             List<MethodTemplate> signalMethods = new();
             string relativeModelPath = FileSystem.RelativeTo(modelOutput, serviceOutput);
             relativeModelPath = string.IsNullOrEmpty(relativeModelPath) ? "." : relativeModelPath;
+            TypeScriptOptions controllerTypeScriptOptions = this.Options.Get<TypeScriptOptions>(controller);
+            AngularDateConverter dateConverter = this.CreateDateConverter(classTemplate, controllerOptions, relativeModelPath);
             bool addAppendMethod = false;
             bool addAppendDateMethod = false;
-            bool appendConvertDateMethod = false;
             bool addGetFileNameMethod = false;
             foreach (HttpServiceActionTransferObject action in controller.Actions)
             {
@@ -106,13 +106,14 @@ public class AngularServiceWriter : TransferWriter
                 string mappedName = action.Parameters.Any(x => x.Name == "mapped") ? "mappedResult" : "mapped";
                 bool isEnumerable = action.ReturnType.IsEnumerable();
                 bool isGuidReturnType = action.ReturnType.Name.Equals(nameof(Guid), StringComparison.CurrentCultureIgnoreCase);
-                bool isDateReturnType = action.ReturnType.Name.Equals(nameof(DateTime), StringComparison.CurrentCultureIgnoreCase);
-                bool isDateArrayReturnType = isEnumerable && action.ReturnType.Generics.Count == 1 && action.ReturnType.Generics.First().Type.Name.Equals(nameof(DateTime), StringComparison.CurrentCultureIgnoreCase);
-                bool isStringReturnType = action.ReturnType.Name.Equals(nameof(String), StringComparison.CurrentCultureIgnoreCase);
+                // Read as text only where the backend writes the string as it is and the service declares a string. A
+                // string set via [GenerateMethod(Type = ...)] over another type still arrives as JSON - a DateOnly read as
+                // text would keep its quotes - and a text declared as another type is parsed as JSON
+                bool readAsText = action.ReturnsText && action.ReturnType.Name.Equals(nameof(String), StringComparison.CurrentCultureIgnoreCase);
                 ICodeFragment errorCode = Code.Lambda("error", Code.Local(subjectName).Method("error", Code.Local("error")));
                 if (controller.Language != null && controllerOptions.Language != null)
                 {
-                    this.MapType(controller.Language, controllerOptions.Language, action.ReturnType);
+                    this.MapType(controller.Language, controllerOptions.Language, action.ReturnType, controllerOptions);
                 }
                 TypeTemplate returnType = action.ReturnType.ToTemplate();
                 TypeTransferObject returnModelType = isEnumerable ? action.ReturnType.Generics.First().Type : action.ReturnType;
@@ -149,7 +150,7 @@ public class AngularServiceWriter : TransferWriter
                 {
                     if (controller.Language != null && controllerOptions.Language != null)
                     {
-                        this.MapType(controller.Language, controllerOptions.Language, parameter.Type);
+                        this.MapType(controller.Language, controllerOptions.Language, parameter.Type, controllerOptions);
                     }
                     this.AddUsing(parameter.Type, classTemplate, controllerOptions, relativeModelPath);
                     string parameterName = this.GetAllowedName(controllerOptions.Language, parameter.Name);
@@ -168,7 +169,7 @@ public class AngularServiceWriter : TransferWriter
                         // Set last, any other response or observe type would break reading the file from the response
                         methodTemplate.WithCode(Code.TypeScript($"{httpOptionsName} = {{ ...this.httpOptions, ...{httpOptionsName}, responseType: 'blob', observe: 'response' }}").Close());
                     }
-                    else if (isStringReturnType)
+                    else if (readAsText)
                     {
                         methodTemplate.WithCode(Code.TypeScript($"{httpOptionsName} = {{ responseType: 'text', ...this.httpOptions, ...{httpOptionsName}}}").Close());
                     }
@@ -176,10 +177,6 @@ public class AngularServiceWriter : TransferWriter
                     {
                         methodTemplate.WithCode(Code.TypeScript($"{httpOptionsName} = {{ ...this.httpOptions, ...{httpOptionsName}}}").Close());
                     }
-                }
-                if (isDateReturnType && isDateArrayReturnType)
-                {
-                    appendConvertDateMethod = true;
                 }
                 string controllerRoute = controller.Route?.Trim('/').Replace("[action]", action.Name.ToLower()).Replace("[controller]", controllerName.ToLower()) ?? controllerName.ToLower();
                 string actionRoute = action.Route?.TrimEnd('/').Replace("[action]", action.Name.ToLower()).Replace("[controller]", controllerName.ToLower());
@@ -211,14 +208,9 @@ public class AngularServiceWriter : TransferWriter
                     {
                         nextCode = localCode.NullConditional().Method("replace", Code.TypeScript("/(^\"|\"$)/g"), Code.String(string.Empty));
                     }
-                    if (isDateReturnType)
-                    {
-                        nextCode = Code.This().Method("convertDate", nextCode);
-                    }
-                    if (isDateArrayReturnType)
-                    {
-                        nextCode = localCode.Method("map", Code.Lambda("entry", Code.This().Method("convertDate", Code.Local("entry"))));
-                    }
+                    nextCode = isEnumerable
+                                   ? dateConverter.ConvertEntries(localCode, action.ReturnType.Generics.FirstOrDefault()?.Type, controllerTypeScriptOptions) ?? nextCode
+                                   : dateConverter.ConvertValue(nextCode, action.ReturnType, controllerTypeScriptOptions) ?? nextCode;
                     ExecuteMethodTemplate fixUndefinedCode = Code.This().Method("fixUndefined", nextCode);
                     if (this.WriteSignalMethods(classTemplate, signalMethods, returnModel, controllerOptions, relativeModelPath))
                     {
@@ -236,10 +228,8 @@ public class AngularServiceWriter : TransferWriter
                     {
                         nextMethod.WithParameter(fixUndefinedCode);
                     }
-                    if (this.WriteDateFixes(classTemplate, convertDateMethods, returnModel, controllerOptions, relativeModelPath))
+                    if (dateConverter.WriteModel(returnModel) is { } methodName)
                     {
-                        appendConvertDateMethod = true;
-                        string methodName = $"convert{returnModel.Name.ToPascalCase()}Date";
                         if (isEnumerable)
                         {
                             code.AddLine(Code.Local("result").Method("forEach", Code.Lambda("m",
@@ -454,10 +444,7 @@ public class AngularServiceWriter : TransferWriter
             {
                 this.AddAppendDateMethod(classTemplate);
             }
-            if (appendConvertDateMethod)
-            {
-                this.AppendConvertDateMethod(classTemplate);
-            }
+            dateConverter.WriteValueConverters();
             if (addGetFileNameMethod)
             {
                 this.AddGetFileNameMethod(classTemplate);
@@ -468,8 +455,7 @@ public class AngularServiceWriter : TransferWriter
             }
             classTemplate.Methods.RemoveRange(signalMethods);
             classTemplate.Methods.AddRange(signalMethods);
-            classTemplate.Methods.RemoveRange(convertDateMethods);
-            classTemplate.Methods.AddRange(convertDateMethods);
+            dateConverter.MoveModelMethodsToEnd();
             this.AppendFixUndefined(classTemplate);
         }
         List<SignalRHubTransferObject> hubs = this.transferObjects.OfType<SignalRHubTransferObject>().ToList();
@@ -500,6 +486,7 @@ public class AngularServiceWriter : TransferWriter
             FileTemplate file = this.files.AddFile(serviceOutput, hubOptions)
                                     .WithName(Formatter.FormatFile(className, hubOptions, "service"));
             NamespaceTemplate namespaceTemplate = file.AddNamespace(string.Empty);
+            TypeScriptOptions hubTypeScriptOptions = this.Options.Get<TypeScriptOptions>(hub);
             ClassTemplate classTemplate = namespaceTemplate
                                           .AddClass(className)
                                           .FormatName(hubOptions, true)
@@ -518,6 +505,7 @@ public class AngularServiceWriter : TransferWriter
                                           .WithUsing("LogLevel", "@microsoft/signalr")
                                           .WithUsing(connectionStatusEnum.Name, FileSystem.Combine(relativeModelPath, connectionStatusFileTemplate.Name).Replace("\\", "/"))
                                           .WithAttribute("Injectable", Code.AnonymousObject().WithProperty("providedIn", Code.String("root")));
+            AngularDateConverter dateConverter = this.CreateDateConverter(classTemplate, hubOptions, relativeModelPath);
             FieldTemplate isClosedField = classTemplate.AddField("isClosed", Code.Type("boolean")).Default(Code.Boolean(true));
             FieldTemplate serviceUrlField = classTemplate.AddField("serviceUrl", Code.Type("string")).Public().FormatName(hubOptions).Default(Code.String(string.Empty));
             FieldTemplate optionsField = classTemplate.AddField("options", Code.Type("IHttpConnectionOptions")).Public().FormatName(hubOptions).Default(Code.AnonymousObject());
@@ -628,7 +616,7 @@ public class AngularServiceWriter : TransferWriter
                 {
                     if (hub.Language != null && hubOptions.Language != null)
                     {
-                        this.MapType(hub.Language, hubOptions.Language, parameter.Type);
+                        this.MapType(hub.Language, hubOptions.Language, parameter.Type, hubOptions);
                     }
                     this.AddUsing(parameter.Type, classTemplate, hubOptions, relativeModelPath);
                     methodTemplate.AddParameter(parameter.Type.ToTemplate(), parameter.Name, parameter.IsOptional ? Code.Null() : null).FormatName(hubOptions);
@@ -658,7 +646,7 @@ public class AngularServiceWriter : TransferWriter
                 {
                     if (hub.Language != null && hubOptions.Language != null)
                     {
-                        this.MapType(hub.Language, hubOptions.Language, parameter.Type);
+                        this.MapType(hub.Language, hubOptions.Language, parameter.Type, hubOptions);
                     }
                     this.AddUsing(parameter.Type, classTemplate, hubOptions, relativeModelPath);
                 }
@@ -691,13 +679,31 @@ public class AngularServiceWriter : TransferWriter
                 FieldTemplate eventPublicField = classTemplate.AddField(action.Name + "$", Code.Generic("Observable", eventType)).Public().Readonly().FormatName(hubOptions)
                                                               .Default(Code.This().Local(eventPrivateField).Method("asObservable"));
                 MultilineCodeFragment code = new();
+                foreach (HttpServiceActionParameterTransferObject parameter in action.Parameters)
+                {
+                    // The hub delivers the plain values of the backend and they are never wrapped into signals here,
+                    // a conversion typed for a model with signals would not compile
+                    if (!this.HasSignals(parameter.Type) && dateConverter.ConvertInPlace(parameter.Name, parameter.Type, hubTypeScriptOptions) is { } conversion)
+                    {
+                        code.AddLine(conversion);
+                    }
+                }
                 code.AddLine(Code.This().Local(eventPrivateField).Method("next", eventResult.ToArray()).Close());
                 List<ICodeFragment> parameters = new();
                 parameters.Add(Code.String(action.Name));
                 parameters.Add(Code.Lambda(action.Parameters.Select(x => new ParameterTemplate(x.Type.ToTemplate(), x.Name)).ToList(), code));
                 createConnectionCode.AddLine(Code.Local("hubConnection").Method("on", parameters).Close());
             }
+            dateConverter.WriteValueConverters();
+            dateConverter.MoveModelMethodsToEnd();
         }
+    }
+
+    private bool HasSignals(TypeTransferObject type)
+    {
+        ModelTransferObject? model = this.ResolveModel(type.IgnoreNullable());
+        ModelTransferObject? entryModel = model != null && model.IsEnumerable() ? this.ResolveModel(model.Generics.FirstOrDefault()?.Type) : null;
+        return this.WithSignals(model) || this.WithSignals(entryModel);
     }
 
     /// <summary>
@@ -726,86 +732,12 @@ public class AngularServiceWriter : TransferWriter
         return string.IsNullOrEmpty(first) ? string.IsNullOrEmpty(second) ? fallback : second! : first!;
     }
 
-    private bool WriteDateFixes(ClassTemplate classTemplate, List<MethodTemplate> convertDateMethods, ModelTransferObject model, GeneratorOptions controllerOptions, string relativeModelPath)
+    private AngularDateConverter CreateDateConverter(ClassTemplate classTemplate, GeneratorOptions serviceOptions, string relativeModelPath)
     {
-        if (model == null)
-        {
-            return false;
-        }
-        string methodName = $"convert{model.Name.ToPascalCase()}Date";
-        if (convertDateMethods.Any(x => x.Name.Equals(methodName, StringComparison.InvariantCultureIgnoreCase)))
-        {
-            return true;
-        }
-        this.AddUsing(model, classTemplate, controllerOptions, relativeModelPath);
-        bool hasLocalDateProperty = false;
         // The dates are converted on the plain values of the backend, before they are wrapped into signals
-        TypeTemplate modelType = this.WithSignals(model) ? Code.Type($"{unwrappedTypeName}<{model.Name}>") : model.ToTemplate();
-        MethodTemplate convertDateMethodTemplate = classTemplate.AddMethod(methodName, Code.Void())
-                                                                .WithParameter(modelType, "model?")
-                                                                .WithCode(Code.If(Code.Local("!model")).WithCode(Code.Return()));
-        convertDateMethods.Add(convertDateMethodTemplate);
-        foreach (PropertyTransferObject property in model.Properties)
-        {
-            TypeTransferObject type = model.Generics.FirstOrDefault(generic => generic.Alias?.Name == property.Name)?.Type ?? property.Type;
-            GeneratorOptions propertyOptions = this.Options.Get<GeneratorOptions>(property);
-            string propertyName = Formatter.FormatProperty(property.Name, propertyOptions);
-            if (type.IgnoreNullable().OriginalName == nameof(DateTime))
-            {
-                hasLocalDateProperty = true;
-                AssignTemplate assignTemplate = Code.Local("model").Field(propertyName).Assign(Code.This().Method("convertDate", Code.Local("model").Field(propertyName)));
-                ICodeFragment lineTemplate;
-                if (property.IsOptional || property.Type.IsNullable)
-                {
-                    lineTemplate = assignTemplate.Close();
-                }
-                else
-                {
-                    lineTemplate = assignTemplate.NullCoalescing(Code.Local("model").Field(propertyName).Close());
-                }
-                convertDateMethodTemplate.WithCode(lineTemplate);
-            }
-            ModelTransferObject propertyModel = type as ModelTransferObject;
-            TypeTransferObject entryType = propertyModel?.Generics.FirstOrDefault()?.Type;
-            entryType = entryType == null ? null : model.Generics.FirstOrDefault(generic => generic.Alias?.Name == entryType.Name)?.Type ?? entryType;
-            ModelTransferObject entryModel = entryType as ModelTransferObject ?? this.transferObjects.OfType<ModelTransferObject>().FirstOrDefault(x => x.Name == entryType?.Name && x.Namespace == entryType?.Namespace);
-            if (propertyModel != null && propertyModel.IsEnumerable() && entryModel != null)
-            {
-                if (entryModel.OriginalName == nameof(DateTime))
-                {
-                    hasLocalDateProperty = true;
-                    convertDateMethodTemplate.WithCode(Code.Local("model").Field(propertyName).Assign(
-                        Code.Local("model").Field(propertyName).Method("map", Code.Lambda("m",
-                            Code.This().Method("convertDate", Code.Local("m"))
-                        )))
-                    );
-                }
-                else if (this.WriteDateFixes(classTemplate, convertDateMethods, entryModel, controllerOptions, relativeModelPath))
-                {
-                    hasLocalDateProperty = true;
-                    GenericAliasTransferObject aliasedType = model.Generics.FirstOrDefault(x => x.Alias.Name == property.Type.Generics.Single().Alias.Name)
-                                                             ?? property.Type.Generics.Single();
-                    string convertMethodName = $"convert{aliasedType.Type.Name.ToPascalCase()}Date";
-                    convertDateMethodTemplate.WithCode(Code.Local("model").Field(propertyName + "?").Method("forEach", Code.Lambda("m", Code.This().Method(convertMethodName, Code.Local("m")))).Close());
-                }
-            }
-            else if (propertyModel != null && propertyModel.Properties.Count > 0)
-            {
-                if (this.WriteDateFixes(classTemplate, convertDateMethods, propertyModel, controllerOptions, relativeModelPath))
-                {
-                    hasLocalDateProperty = true;
-                    string convertMethodName = $"convert{property.Type.Name.ToPascalCase()}Date";
-                    convertDateMethodTemplate.WithCode(Code.This().Method(convertMethodName, Code.Local("model").Field(propertyName)).Close());
-                }
-            }
-        }
-        if (hasLocalDateProperty)
-        {
-            return true;
-        }
-        convertDateMethods.Remove(convertDateMethodTemplate);
-        classTemplate.Methods.Remove(convertDateMethodTemplate);
-        return false;
+        return new AngularDateConverter(this.Options, this.transferObjects, classTemplate,
+            model => this.WithSignals(model) ? Code.Type($"{unwrappedTypeName}<{model.Name}>") : model.ToTemplate(),
+            model => this.AddUsing(model, classTemplate, serviceOptions, relativeModelPath));
     }
 
     private void AddAppendMethod(ClassTemplate classTemplate)
@@ -852,23 +784,6 @@ public class AngularServiceWriter : TransferWriter
                      .WithParameter(Code.Type("string"), "parameterName", Code.String(string.Empty))
                      .WithParameter(Code.Type("string"), "separator", Code.String(string.Empty))
                      .WithCode(Code.Return(Code.This().Method("append", Code.Local("url"), code, Code.Local("parameterName"), Code.Local("separator"))));
-    }
-
-    private void AppendConvertDateMethod(ClassTemplate classTemplate)
-    {
-        classTemplate.AddMethod("convertDate", Code.UnionType(Code.Type("Date"), Code.Undefined())).Private()
-                     .WithParameter(Code.UnionType(Code.Type("string"), Code.Type("Date"), Code.Undefined()), "value")
-                     .AddOverload(overload => overload
-                                              .WithParameter(Code.UnionType(Code.Type("string"), Code.Type("Date")), "value")
-                                              .WithReturnType(Code.Type("Date"))
-                     )
-                     .WithCode(Code.Return(Code.InlineIf(Code.Local("value").Equals().String("0001-01-01T00:00:00"),
-                         Code.New(Code.Type("Date"), Code.String("0001-01-01T00:00:00Z")),
-                         Code.InlineIf(Code.TypeScript("typeof(value) === \"string\""),
-                             Code.New(Code.Type("Date"), Code.Local("value")),
-                             Code.Local("value")
-                         )
-                     )));
     }
 
     /// <summary>
@@ -1031,7 +946,9 @@ public class AngularServiceWriter : TransferWriter
                                               .AddNamespace(string.Empty)
                                               .AddDeclareType($"{unwrappedTypeName}<TValue>", Code.TypeScript(
                                                   "TValue extends Signal<infer TSignalValue> ? Unwrapped<TSignalValue>"
-                                                  + " : TValue extends Date ? TValue"
+                                                  // Values that serialize themselves (Date and every Temporal type) are kept as they are,
+                                                  // checked by shape so the file compiles without the Temporal lib as well
+                                                  + " : TValue extends { toJSON(): string } ? TValue"
                                                   + " : TValue extends (infer TEntry)[] ? Unwrapped<TEntry>[]"
                                                   + " : TValue extends object ? { [TKey in keyof TValue]: Unwrapped<TValue[TKey]> }"
                                                   + " : TValue"))

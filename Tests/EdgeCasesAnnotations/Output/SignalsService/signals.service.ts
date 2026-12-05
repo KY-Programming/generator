@@ -104,6 +104,12 @@ export class SignalsService {
         return value === "0001-01-01T00:00:00" ? new Date("0001-01-01T00:00:00Z") : typeof(value) === "string" ? new Date(value) : value;
     }
 
+    private convertPlainDate(value: string | Temporal.PlainDate): Temporal.PlainDate
+    private convertPlainDate(value: string | Temporal.PlainDate | undefined): Temporal.PlainDate | undefined
+    private convertPlainDate(value: string | Temporal.PlainDate | undefined): Temporal.PlainDate | undefined {
+        return typeof(value) === "string" ? Temporal.PlainDate.from(value) : value;
+    }
+
     public wrapSignalModel(model: Unwrapped<SignalModel>): SignalModel
     public wrapSignalModel(model: Unwrapped<SignalModel> | undefined): SignalModel | undefined
     public wrapSignalModel(model: Unwrapped<SignalModel> | undefined): SignalModel | undefined {
@@ -114,6 +120,7 @@ export class SignalsService {
             text: signal(model.text),
             number: signal(model.number),
             timestamp: signal(model.timestamp),
+            day: signal(model.day),
             optionalText: signal(model.optionalText),
             texts: signal(model.texts),
             sub: signal(this.wrapSubModel(model.sub)),
@@ -131,6 +138,7 @@ export class SignalsService {
             text: model.text(),
             number: model.number(),
             timestamp: model.timestamp(),
+            day: model.day(),
             optionalText: model.optionalText(),
             texts: model.texts(),
             sub: this.unwrapSubModel(model.sub()),
@@ -167,6 +175,7 @@ export class SignalsService {
             return;
         }
         model.timestamp = this.convertDate(model.timestamp) ?? model.timestamp;
+        model.day = this.convertPlainDate(model.day) ?? model.day;
         this.convertSubModelDate(model.sub);
         model.subs?.forEach(m => this.convertSubModelDate(m));
     }

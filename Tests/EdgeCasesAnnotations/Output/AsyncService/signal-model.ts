@@ -8,6 +8,7 @@ export interface SignalModel {
     text: WritableSignal<string>;
     number: WritableSignal<number>;
     timestamp: WritableSignal<Date>;
+    day: WritableSignal<Temporal.PlainDate>;
     optionalText: WritableSignal<string | undefined>;
     texts: WritableSignal<string[]>;
     sub: WritableSignal<SubModel | undefined>;

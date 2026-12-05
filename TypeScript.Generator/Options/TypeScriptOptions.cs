@@ -7,6 +7,7 @@ public class TypeScriptOptions(TypeScriptOptions? parent, TypeScriptOptions? glo
     private bool? strictFromConfig;
     private bool? noIndex;
     private bool? forceIndex;
+    private bool? temporal;
 
     /// <summary>
     /// Generate code that is valid for TypeScripts strict mode. Active by default. Explicitly set values
@@ -46,5 +47,20 @@ public class TypeScriptOptions(TypeScriptOptions? parent, TypeScriptOptions? glo
     {
         get => this.GetValue(x => x.forceIndex);
         set => this.forceIndex = value;
+    }
+
+    /// <summary>
+    /// Generates <c>DateOnly</c> as <c>Temporal.PlainDate</c> and <c>TimeOnly</c> as <c>Temporal.PlainTime</c>, and lets the
+    /// generated services convert the received strings. Active by default, switched off with
+    /// <see cref="GenerateNoTemporalAttribute"/>, the fluent <c>NoTemporal()</c> or <c>typescript.temporal</c> of a
+    /// ky-generator.json - the members then stay <c>string</c>.
+    /// Only types whose JSON format is exactly the one the Temporal type reads and writes belong here. DateTime
+    /// (format depends on its Kind), DateTimeOffset (an Instant would lose the offset) and TimeSpan (not the ISO 8601
+    /// format of a Duration) do not.
+    /// </summary>
+    public bool Temporal
+    {
+        get => this.GetValue(x => x.temporal, true);
+        set => this.temporal = value;
     }
 }

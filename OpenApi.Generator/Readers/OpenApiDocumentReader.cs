@@ -81,7 +81,9 @@ public class OpenApiDocumentReader
                 }
                 else
                 {
-                    action.ReturnType = this.Read(configuration, response.Content.Single().Value.Schema);
+                    KeyValuePair<string, OpenApiMediaType> responseContent = response.Content.Single();
+                    action.ReturnType = this.Read(configuration, responseContent.Value.Schema);
+                    action.ReturnsText = responseContent.Key.StartsWith("text/plain", StringComparison.OrdinalIgnoreCase);
                 }
                 service.Actions.Add(action);
             }

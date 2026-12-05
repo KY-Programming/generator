@@ -59,6 +59,7 @@ public class SignalModel
     public string Text { get; set; } = string.Empty;
     public int Number { get; set; }
     public DateTime Timestamp { get; set; }
+    public DateOnly Day { get; set; }
     public string? OptionalText { get; set; }
     public List<string> Texts { get; set; } = [];
     public SubModel Sub { get; set; } = new();

@@ -7,6 +7,7 @@ import { DateModelWrapperWithDate } from "../models/date-model-wrapper-with-date
 import { DateModelWrapper } from "../models/date-model-wrapper";
 import { DateModel } from "../models/date-model";
 import { GenericResult } from "../models/generic-result";
+import { TemporalModel } from "../models/temporal-model";
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
@@ -232,6 +233,121 @@ export class DateService {
         return subject;
     }
 
+    public getDateOnly(httpOptions?: {}): Observable<Temporal.PlainDate> {
+        let subject = new Subject<Temporal.PlainDate>();
+        httpOptions = { ...this.httpOptions, ...httpOptions};
+        let url: string = this.serviceUrl + "/api/date/getdateonly";
+        this.http.get<Temporal.PlainDate>(url, httpOptions).subscribe(result => {
+            subject.next(this.fixUndefined(this.convertPlainDate(result)));
+            subject.complete();
+        }, error => subject.error(error));
+        return subject;
+    }
+
+    public getTimeOnly(httpOptions?: {}): Observable<Temporal.PlainTime> {
+        let subject = new Subject<Temporal.PlainTime>();
+        httpOptions = { ...this.httpOptions, ...httpOptions};
+        let url: string = this.serviceUrl + "/api/date/gettimeonly";
+        this.http.get<Temporal.PlainTime>(url, httpOptions).subscribe(result => {
+            subject.next(this.fixUndefined(this.convertPlainTime(result)));
+            subject.complete();
+        }, error => subject.error(error));
+        return subject;
+    }
+
+    public getNullableDateOnly(httpOptions?: {}): Observable<Temporal.PlainDate> {
+        let subject = new Subject<Temporal.PlainDate>();
+        httpOptions = { ...this.httpOptions, ...httpOptions};
+        let url: string = this.serviceUrl + "/api/date/getnullabledateonly";
+        this.http.get<Temporal.PlainDate>(url, httpOptions).subscribe(result => {
+            subject.next(this.fixUndefined(this.convertPlainDate(result)));
+            subject.complete();
+        }, error => subject.error(error));
+        return subject;
+    }
+
+    public getDateOnlyList(httpOptions?: {}): Observable<Temporal.PlainDate[]> {
+        let subject = new Subject<Temporal.PlainDate[]>();
+        httpOptions = { ...this.httpOptions, ...httpOptions};
+        let url: string = this.serviceUrl + "/api/date/getdateonlylist";
+        this.http.get<Temporal.PlainDate[]>(url, httpOptions).subscribe(result => {
+            subject.next(this.fixUndefined(result.map(entry => this.convertPlainDate(entry))));
+            subject.complete();
+        }, error => subject.error(error));
+        return subject;
+    }
+
+    public getNextDay(date: Temporal.PlainDate, httpOptions?: {}): Observable<Temporal.PlainDate> {
+        let subject = new Subject<Temporal.PlainDate>();
+        httpOptions = { ...this.httpOptions, ...httpOptions};
+        let url: string = this.serviceUrl + "/api/date/getnextday";
+        url = this.append(url, date, undefined, "/");
+        this.http.get<Temporal.PlainDate>(url, httpOptions).subscribe(result => {
+            subject.next(this.fixUndefined(this.convertPlainDate(result)));
+            subject.complete();
+        }, error => subject.error(error));
+        return subject;
+    }
+
+    public getLater(time: Temporal.PlainTime, httpOptions?: {}): Observable<Temporal.PlainTime> {
+        let subject = new Subject<Temporal.PlainTime>();
+        httpOptions = { ...this.httpOptions, ...httpOptions};
+        let url: string = this.serviceUrl + "/api/date/getlater";
+        url = this.append(url, time, "time");
+        this.http.get<Temporal.PlainTime>(url, httpOptions).subscribe(result => {
+            subject.next(this.fixUndefined(this.convertPlainTime(result)));
+            subject.complete();
+        }, error => subject.error(error));
+        return subject;
+    }
+
+    public getTemporal(httpOptions?: {}): Observable<TemporalModel> {
+        let subject = new Subject<TemporalModel>();
+        httpOptions = { ...this.httpOptions, ...httpOptions};
+        let url: string = this.serviceUrl + "/api/date/gettemporal";
+        this.http.get<TemporalModel>(url, httpOptions).subscribe(result => {
+            this.convertTemporalModelDate(result);
+            subject.next(this.fixUndefined(result));
+            subject.complete();
+        }, error => subject.error(error));
+        return subject;
+    }
+
+    public getTemporalList(httpOptions?: {}): Observable<TemporalModel[]> {
+        let subject = new Subject<TemporalModel[]>();
+        httpOptions = { ...this.httpOptions, ...httpOptions};
+        let url: string = this.serviceUrl + "/api/date/gettemporallist";
+        this.http.get<TemporalModel[]>(url, httpOptions).subscribe(result => {
+            result.forEach(m => this.convertTemporalModelDate(m));
+            subject.next(this.fixUndefined(result));
+            subject.complete();
+        }, error => subject.error(error));
+        return subject;
+    }
+
+    public postTemporal(model: TemporalModel, httpOptions?: {}): Observable<TemporalModel> {
+        let subject = new Subject<TemporalModel>();
+        httpOptions = { ...this.httpOptions, ...httpOptions};
+        let url: string = this.serviceUrl + "/api/date/posttemporal";
+        this.http.post<TemporalModel>(url, model, httpOptions).subscribe(result => {
+            this.convertTemporalModelDate(result);
+            subject.next(this.fixUndefined(result));
+            subject.complete();
+        }, error => subject.error(error));
+        return subject;
+    }
+
+    public getDateOnlyAsString(httpOptions?: {}): Observable<string> {
+        let subject = new Subject<string>();
+        httpOptions = { ...this.httpOptions, ...httpOptions};
+        let url: string = this.serviceUrl + "/api/date/getdateonlyasstring";
+        this.http.get<string>(url, httpOptions).subscribe(result => {
+            subject.next(this.fixUndefined(result));
+            subject.complete();
+        }, error => subject.error(error));
+        return subject;
+    }
+
     public append(url: string, value: {toString(): string} | undefined | null, parameterName: string = "", separator: string = ""): string {
         if (! parameterName) {
             return url + separator + (value === null || value === undefined ? "" : encodeURIComponent(value.toString()));
@@ -252,6 +368,18 @@ export class DateService {
         return value === "0001-01-01T00:00:00" ? new Date("0001-01-01T00:00:00Z") : typeof(value) === "string" ? new Date(value) : value;
     }
 
+    private convertPlainDate(value: string | Temporal.PlainDate): Temporal.PlainDate
+    private convertPlainDate(value: string | Temporal.PlainDate | undefined): Temporal.PlainDate | undefined
+    private convertPlainDate(value: string | Temporal.PlainDate | undefined): Temporal.PlainDate | undefined {
+        return typeof(value) === "string" ? Temporal.PlainDate.from(value) : value;
+    }
+
+    private convertPlainTime(value: string | Temporal.PlainTime): Temporal.PlainTime
+    private convertPlainTime(value: string | Temporal.PlainTime | undefined): Temporal.PlainTime | undefined
+    private convertPlainTime(value: string | Temporal.PlainTime | undefined): Temporal.PlainTime | undefined {
+        return typeof(value) === "string" ? Temporal.PlainTime.from(value) : value;
+    }
+
     public convertDateModelDate(model?: DateModel): void {
         if (!model) {
             return;
@@ -263,7 +391,7 @@ export class DateService {
         if (!model) {
             return;
         }
-        model.dates = model.dates.map(m => this.convertDate(m))
+        model.dates = model.dates?.map(entry => this.convertDate(entry));
     }
 
     public convertDateModelWrapperDate(model?: DateModelWrapper): void {
@@ -300,6 +428,18 @@ export class DateService {
             return;
         }
         model.rows?.forEach(m => this.convertDateModelDate(m));
+    }
+
+    public convertTemporalModelDate(model?: TemporalModel): void {
+        if (!model) {
+            return;
+        }
+        model.day = this.convertPlainDate(model.day) ?? model.day;
+        model.time = this.convertPlainTime(model.time) ?? model.time;
+        model.optionalDay = this.convertPlainDate(model.optionalDay);
+        model.days = model.days?.map(entry => this.convertPlainDate(entry));
+        model.moment = this.convertDate(model.moment) ?? model.moment;
+        this.convertDateModelDate(model.model);
     }
 
     private fixUndefined(value: any): any {
