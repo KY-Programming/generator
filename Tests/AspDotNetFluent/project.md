@@ -14,7 +14,7 @@ Reads an ASP.NET Core controller from the fluent API rather than from an annotat
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\AspDotNetFluent\AspDotNetFluent.csproj msbuild set -output=$\Tests\AspDotNetFluent\ load -assembly=$\Tests\AspDotNetFluent\bin\Debug\net10.0\AspDotNetFluent.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\AspDotNetFluent\AspDotNetFluent.csproj msbuild set -output=$\Tests\AspDotNetFluent\ load -assembly=$\Tests\AspDotNetFluent\bin\Debug\net11.0\AspDotNetFluent.dll fluent annotation
 ```
 
 ## Output
@@ -30,9 +30,9 @@ readid -solution=*Undefined* -project=$\Tests\AspDotNetFluent\AspDotNetFluent.cs
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:19:45
-- **Duration:** 10.0s
+- **Last Build:** 2026-12-05 09:09:06
+- **Duration:** 8.3s
 - **Status:** Success
 - **Info:** 0 errors, 5 files validated
-- **Last Success:** 2026-11-20 10:19:45
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:06
+- **Generator:** 11.1.0

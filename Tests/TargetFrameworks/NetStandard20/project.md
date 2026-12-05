@@ -30,9 +30,9 @@ readid -solution=*Undefined* -project=$\Tests\TargetFrameworks\NetStandard20\Net
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:20:18
-- **Duration:** 5.6s
+- **Last Build:** 2026-12-05 09:09:28
+- **Duration:** 4.5s
 - **Status:** Success
 - **Info:** 0 errors, 3 files validated
-- **Last Success:** 2026-11-20 10:20:18
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:28
+- **Generator:** 11.1.0

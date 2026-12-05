@@ -14,7 +14,7 @@ Covers the name formatting of the fluent API. Reading one entry type pulls in tw
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\CasingFluent\CasingFluent.csproj msbuild set -output=$\Tests\CasingFluent\ load -assembly=$\Tests\CasingFluent\bin\Debug\net10.0\CasingFluent.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\CasingFluent\CasingFluent.csproj msbuild set -output=$\Tests\CasingFluent\ load -assembly=$\Tests\CasingFluent\bin\Debug\net11.0\CasingFluent.dll fluent annotation
 ```
 
 ## Output
@@ -30,9 +30,9 @@ readid -solution=*Undefined* -project=$\Tests\CasingFluent\CasingFluent.csproj m
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:19:46
-- **Duration:** 7.4s
+- **Last Build:** 2026-12-05 09:09:07
+- **Duration:** 6.5s
 - **Status:** Success
 - **Info:** 0 errors, 3 files validated
-- **Last Success:** 2026-11-20 10:19:46
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:07
+- **Generator:** 11.1.0

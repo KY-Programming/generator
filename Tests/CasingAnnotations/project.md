@@ -14,7 +14,7 @@ Covers the name formatting. Reading one entry type pulls in two models with the 
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\CasingAnnotations\CasingAnnotations.csproj msbuild set -output=$\Tests\CasingAnnotations\ load -assembly=$\Tests\CasingAnnotations\bin\Debug\net10.0\CasingAnnotations.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\CasingAnnotations\CasingAnnotations.csproj msbuild set -output=$\Tests\CasingAnnotations\ load -assembly=$\Tests\CasingAnnotations\bin\Debug\net11.0\CasingAnnotations.dll fluent annotation
 ```
 
 ## Output
@@ -30,9 +30,9 @@ readid -solution=*Undefined* -project=$\Tests\CasingAnnotations\CasingAnnotation
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:19:46
-- **Duration:** 8.4s
+- **Last Build:** 2026-12-05 09:09:05
+- **Duration:** 6.2s
 - **Status:** Success
 - **Info:** 0 errors, 3 files validated
-- **Last Success:** 2026-11-20 10:19:46
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:05
+- **Generator:** 11.1.0

@@ -30,9 +30,9 @@ readid -solution=*Undefined* -project=$\Tests\TargetFrameworks\Net9\Net9.csproj 
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:20:12
-- **Duration:** 5.9s
+- **Last Build:** 2026-12-05 09:09:29
+- **Duration:** 6.0s
 - **Status:** Success
 - **Info:** 0 errors, 3 files validated
-- **Last Success:** 2026-11-20 10:20:12
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:29
+- **Generator:** 11.1.0

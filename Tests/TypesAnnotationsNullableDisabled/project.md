@@ -14,7 +14,7 @@ Tests comprehensive TypeScript type generation with nullable reference types dis
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\TypesAnnotationsNullableDisabled\TypesAnnotationsNullableDisabled.csproj msbuild set -output=$\Tests\TypesAnnotationsNullableDisabled\ load -assembly=$\Tests\TypesAnnotationsNullableDisabled\bin\Debug\net10.0\TypesAnnotationsNullableDisabled.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\TypesAnnotationsNullableDisabled\TypesAnnotationsNullableDisabled.csproj msbuild set -output=$\Tests\TypesAnnotationsNullableDisabled\ load -assembly=$\Tests\TypesAnnotationsNullableDisabled\bin\Debug\net11.0\TypesAnnotationsNullableDisabled.dll fluent annotation
 ```
 
 ## Output
@@ -30,7 +30,7 @@ readid -solution=*Undefined* -project=$\Tests\TypesAnnotationsNullableDisabled\T
     - read-only-struct.ts `#6827067c`
     - record-struct.ts `#6f0e7417`
     - sub-type.ts `#b2861f95`
-    - types.ts `#b2882d1b`
+    - types.ts `#dfab971b`
 
 ## Validation
 
@@ -38,9 +38,9 @@ readid -solution=*Undefined* -project=$\Tests\TypesAnnotationsNullableDisabled\T
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:20:12
-- **Duration:** 6.5s
+- **Last Build:** 2026-12-05 09:09:27
+- **Duration:** 5.8s
 - **Status:** Success
 - **Info:** 0 errors, 11 files validated
-- **Last Success:** 2026-11-20 10:20:12
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:27
+- **Generator:** 11.1.0

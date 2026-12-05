@@ -14,7 +14,7 @@ Covers GenerateInBackground on a type: the generation is handed off to a process
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\InBackgroundAnnotations\InBackgroundAnnotations.csproj msbuild set -output=$\Tests\InBackgroundAnnotations\ load -assembly=$\Tests\InBackgroundAnnotations\bin\Debug\net10.0\InBackgroundAnnotations.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\InBackgroundAnnotations\InBackgroundAnnotations.csproj msbuild set -output=$\Tests\InBackgroundAnnotations\ load -assembly=$\Tests\InBackgroundAnnotations\bin\Debug\net11.0\InBackgroundAnnotations.dll fluent annotation
 ```
 
 ## Output
@@ -31,9 +31,9 @@ readid -solution=*Undefined* -project=$\Tests\InBackgroundAnnotations\InBackgrou
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:20:00
-- **Duration:** 8.5s
+- **Last Build:** 2026-12-05 09:09:14
+- **Duration:** 6.7s
 - **Status:** Success
 - **Info:** 0 errors, 4 files validated
-- **Last Success:** 2026-11-20 10:20:00
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:14
+- **Generator:** 11.1.0

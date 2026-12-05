@@ -14,7 +14,7 @@ Tests generation of the index.ts barrel file. Uses GenerateForceIndex at assembl
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\IndexAnnotations\IndexAnnotations.csproj msbuild set -output=$\Tests\IndexAnnotations\ load -assembly=$\Tests\IndexAnnotations\bin\Debug\net10.0\IndexAnnotations.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\IndexAnnotations\IndexAnnotations.csproj msbuild set -output=$\Tests\IndexAnnotations\ load -assembly=$\Tests\IndexAnnotations\bin\Debug\net11.0\IndexAnnotations.dll fluent annotation
 ```
 
 ## Output
@@ -34,9 +34,9 @@ readid -solution=*Undefined* -project=$\Tests\IndexAnnotations\IndexAnnotations.
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:19:52
-- **Duration:** 5.8s
+- **Last Build:** 2026-12-05 09:09:14
+- **Duration:** 5.3s
 - **Status:** Success
 - **Info:** 0 errors, 4 files validated
-- **Last Success:** 2026-11-20 10:19:52
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:14
+- **Generator:** 11.1.0

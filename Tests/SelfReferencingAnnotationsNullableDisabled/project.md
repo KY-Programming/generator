@@ -14,7 +14,7 @@ Tests TypeScript generation of self-referencing types with nullable reference ty
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\SelfReferencingAnnotationsNullableDisabled\SelfReferencingAnnotationsNullableDisabled.csproj msbuild set -output=$\Tests\SelfReferencingAnnotationsNullableDisabled\ load -assembly=$\Tests\SelfReferencingAnnotationsNullableDisabled\bin\Debug\net10.0\SelfReferencingAnnotationsNullableDisabled.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\SelfReferencingAnnotationsNullableDisabled\SelfReferencingAnnotationsNullableDisabled.csproj msbuild set -output=$\Tests\SelfReferencingAnnotationsNullableDisabled\ load -assembly=$\Tests\SelfReferencingAnnotationsNullableDisabled\bin\Debug\net11.0\SelfReferencingAnnotationsNullableDisabled.dll fluent annotation
 ```
 
 ## Output
@@ -30,9 +30,9 @@ readid -solution=*Undefined* -project=$\Tests\SelfReferencingAnnotationsNullable
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:20:06
-- **Duration:** 6.3s
+- **Last Build:** 2026-12-05 09:09:17
+- **Duration:** 5.0s
 - **Status:** Success
 - **Info:** 0 errors, 3 files validated
-- **Last Success:** 2026-11-20 10:20:06
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:17
+- **Generator:** 11.1.0

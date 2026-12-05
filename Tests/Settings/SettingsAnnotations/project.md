@@ -25,7 +25,7 @@ becomes a class as well, while `ForcedInterfaceDetail` pins itself to an interfa
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\Settings\SettingsAnnotations\SettingsAnnotations.csproj msbuild set -output=$\Tests\Settings\SettingsAnnotations\ load -assembly=$\Tests\Settings\SettingsAnnotations\bin\Debug\net10.0\SettingsAnnotations.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\Settings\SettingsAnnotations\SettingsAnnotations.csproj msbuild set -output=$\Tests\Settings\SettingsAnnotations\ load -assembly=$\Tests\Settings\SettingsAnnotations\bin\Debug\net11.0\SettingsAnnotations.dll fluent annotation
 ```
 
 ## Output
@@ -45,9 +45,9 @@ readid -solution=*Undefined* -project=$\Tests\Settings\SettingsAnnotations\Setti
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:20:10
-- **Duration:** 6.4s
+- **Last Build:** 2026-12-05 09:09:21
+- **Duration:** 5.8s
 - **Status:** Success
 - **Info:** 0 errors, 7 files validated
-- **Last Success:** 2026-11-20 10:20:10
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:21
+- **Generator:** 11.1.0

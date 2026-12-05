@@ -14,7 +14,7 @@ Reads Shared/Types.cs with the fluent API and writes it as plain TypeScript thro
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\TypesFluentNullableDisabled\TypesFluentNullableDisabled.csproj msbuild set -output=$\Tests\TypesFluentNullableDisabled\ load -assembly=$\Tests\TypesFluentNullableDisabled\bin\Debug\net10.0\TypesFluentNullableDisabled.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\TypesFluentNullableDisabled\TypesFluentNullableDisabled.csproj msbuild set -output=$\Tests\TypesFluentNullableDisabled\ load -assembly=$\Tests\TypesFluentNullableDisabled\bin\Debug\net11.0\TypesFluentNullableDisabled.dll fluent annotation
 ```
 
 ## Output
@@ -30,7 +30,7 @@ readid -solution=*Undefined* -project=$\Tests\TypesFluentNullableDisabled\TypesF
     - read-only-struct.ts `#cf52e809`
     - record-struct.ts `#835826fb`
     - sub-type.ts `#24a83ce4`
-    - types.ts `#a3f09906`
+    - types.ts `#eec2d680`
 
 ## Validation
 
@@ -38,9 +38,9 @@ readid -solution=*Undefined* -project=$\Tests\TypesFluentNullableDisabled\TypesF
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:20:13
-- **Duration:** 6.5s
+- **Last Build:** 2026-12-05 09:09:31
+- **Duration:** 5.7s
 - **Status:** Success
 - **Info:** 0 errors, 11 files validated
-- **Last Success:** 2026-11-20 10:20:13
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:31
+- **Generator:** 11.1.0

@@ -14,7 +14,7 @@ Covers the Sqlite repository generator: four models produce four repositories wi
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\Sqlite\Sqlite.csproj msbuild set -output=$\Tests\Sqlite\ load -assembly=$\Tests\Sqlite\bin\Debug\net10.0\Sqlite.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\Sqlite\Sqlite.csproj msbuild set -output=$\Tests\Sqlite\ load -assembly=$\Tests\Sqlite\bin\Debug\net11.0\Sqlite.dll fluent annotation
 ```
 
 ## Output
@@ -31,9 +31,9 @@ readid -solution=*Undefined* -project=$\Tests\Sqlite\Sqlite.csproj msbuild set -
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:20:14
-- **Duration:** 15.7s
+- **Last Build:** 2026-12-05 09:09:22
+- **Duration:** 7.6s
 - **Status:** Success
 - **Info:** 0 errors, 4 files validated
-- **Last Success:** 2026-11-20 10:20:14
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:22
+- **Generator:** 11.1.0

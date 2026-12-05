@@ -14,7 +14,7 @@ Covers GenerateInBackground on assembly level: `[assembly: GenerateInBackground]
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\InBackgroundAnnotationsAssembly\InBackgroundAnnotationsAssembly.csproj msbuild set -output=$\Tests\InBackgroundAnnotationsAssembly\ load -assembly=$\Tests\InBackgroundAnnotationsAssembly\bin\Debug\net10.0\InBackgroundAnnotationsAssembly.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\InBackgroundAnnotationsAssembly\InBackgroundAnnotationsAssembly.csproj msbuild set -output=$\Tests\InBackgroundAnnotationsAssembly\ load -assembly=$\Tests\InBackgroundAnnotationsAssembly\bin\Debug\net11.0\InBackgroundAnnotationsAssembly.dll fluent annotation
 ```
 
 ## Output
@@ -29,9 +29,9 @@ readid -solution=*Undefined* -project=$\Tests\InBackgroundAnnotationsAssembly\In
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:19:52
-- **Duration:** 6.5s
+- **Last Build:** 2026-12-05 09:09:11
+- **Duration:** 5.5s
 - **Status:** Success
 - **Info:** 0 errors, 2 files validated
-- **Last Success:** 2026-11-20 10:19:52
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:11
+- **Generator:** 11.1.0

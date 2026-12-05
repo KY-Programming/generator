@@ -14,7 +14,7 @@ Covers `[assembly: RunAtSuccess("...")]`: a command line the generator runs once
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\RunAtSuccess\RunAtSuccess.csproj msbuild set -output=$\Tests\RunAtSuccess\ load -assembly=$\Tests\RunAtSuccess\bin\Debug\net10.0\RunAtSuccess.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\RunAtSuccess\RunAtSuccess.csproj msbuild set -output=$\Tests\RunAtSuccess\ load -assembly=$\Tests\RunAtSuccess\bin\Debug\net11.0\RunAtSuccess.dll fluent annotation
 ```
 
 ## Output
@@ -28,9 +28,9 @@ readid -solution=*Undefined* -project=$\Tests\RunAtSuccess\RunAtSuccess.csproj m
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:19:58
-- **Duration:** 5.8s
+- **Last Build:** 2026-12-05 09:09:18
+- **Duration:** 5.2s
 - **Status:** Success
 - **Info:** 0 errors, 1 file validated
-- **Last Success:** 2026-11-20 10:19:58
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:18
+- **Generator:** 11.1.0

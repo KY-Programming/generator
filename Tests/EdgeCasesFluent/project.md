@@ -14,7 +14,7 @@ A collection of small scenarios driven from the fluent API, each needing no more
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\EdgeCasesFluent\EdgeCasesFluent.csproj msbuild set -output=$\Tests\EdgeCasesFluent\ load -assembly=$\Tests\EdgeCasesFluent\bin\Debug\net10.0\EdgeCasesFluent.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\EdgeCasesFluent\EdgeCasesFluent.csproj msbuild set -output=$\Tests\EdgeCasesFluent\ load -assembly=$\Tests\EdgeCasesFluent\bin\Debug\net11.0\EdgeCasesFluent.dll fluent annotation
 ```
 
 ## Output
@@ -46,9 +46,9 @@ readid -solution=*Undefined* -project=$\Tests\EdgeCasesFluent\EdgeCasesFluent.cs
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:19:50
-- **Duration:** 8.0s
+- **Last Build:** 2026-12-05 09:09:09
+- **Duration:** 5.7s
 - **Status:** Success
 - **Info:** 0 errors, 19 files validated
-- **Last Success:** 2026-11-20 10:19:50
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:09
+- **Generator:** 11.1.0

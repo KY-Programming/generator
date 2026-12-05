@@ -14,7 +14,7 @@ A collection of small scenarios that each need no more than one source file: an 
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\EdgeCasesAnnotations\EdgeCasesAnnotations.csproj msbuild set -output=$\Tests\EdgeCasesAnnotations\ load -assembly=$\Tests\EdgeCasesAnnotations\bin\Debug\net10.0\EdgeCasesAnnotations.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\EdgeCasesAnnotations\EdgeCasesAnnotations.csproj msbuild set -output=$\Tests\EdgeCasesAnnotations\ load -assembly=$\Tests\EdgeCasesAnnotations\bin\Debug\net11.0\EdgeCasesAnnotations.dll fluent annotation
 ```
 
 ## Output
@@ -29,10 +29,10 @@ readid -solution=*Undefined* -project=$\Tests\EdgeCasesAnnotations\EdgeCasesAnno
     - type-from-nuget-package.ts `#08529ee3`
 - Output/AsyncService/
     - async-model.ts `#bbd9cbaf`
-    - async.service.ts `#c9045c16`
-    - signal-model.ts `#95cd5232`
+    - async.service.ts `#e89f958c`
+    - signal-model.ts `#c3fe1f3e`
     - sub-model.ts `#45a4c8af`
-    - unwrapped.ts `#24810f6e`
+    - unwrapped.ts `#ff692cc9`
 - Output/InterfaceSource/
     - derived-interface.interface.ts `#03f023fd`
     - generated-interface.interface.ts `#105200da`
@@ -76,10 +76,10 @@ readid -solution=*Undefined* -project=$\Tests\EdgeCasesAnnotations\EdgeCasesAnno
     - sub-model.ts `#324d20af`
 - Output/SignalsService/
     - plain-model.ts `#ca7621cf`
-    - signal-model.ts `#95cd5232`
-    - signals.service.ts `#4630df0d`
+    - signal-model.ts `#c3fe1f3e`
+    - signals.service.ts `#22d6152d`
     - sub-model.ts `#45a4c8af`
-    - unwrapped.ts `#24810f6e`
+    - unwrapped.ts `#ff692cc9`
 
 ## Validation
 
@@ -87,9 +87,9 @@ readid -solution=*Undefined* -project=$\Tests\EdgeCasesAnnotations\EdgeCasesAnno
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:19:51
-- **Duration:** 11.7s
+- **Last Build:** 2026-12-05 09:09:13
+- **Duration:** 9.6s
 - **Status:** Success
 - **Info:** 0 errors, 51 files validated
-- **Last Success:** 2026-11-20 10:19:51
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:13
+- **Generator:** 11.1.0

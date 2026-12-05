@@ -14,7 +14,7 @@ Tests TypeScript generation with nullable reference types enabled, covering clas
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\InheritanceAnnotationsNullableEnabled\InheritanceAnnotationsNullableEnabled.csproj msbuild set -output=$\Tests\InheritanceAnnotationsNullableEnabled\ load -assembly=$\Tests\InheritanceAnnotationsNullableEnabled\bin\Debug\net10.0\InheritanceAnnotationsNullableEnabled.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\InheritanceAnnotationsNullableEnabled\InheritanceAnnotationsNullableEnabled.csproj msbuild set -output=$\Tests\InheritanceAnnotationsNullableEnabled\ load -assembly=$\Tests\InheritanceAnnotationsNullableEnabled\bin\Debug\net11.0\InheritanceAnnotationsNullableEnabled.dll fluent annotation
 ```
 
 ## Output
@@ -58,9 +58,9 @@ readid -solution=*Undefined* -project=$\Tests\InheritanceAnnotationsNullableEnab
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:19:57
-- **Duration:** 6.8s
+- **Last Build:** 2026-12-05 09:09:19
+- **Duration:** 5.2s
 - **Status:** Success
 - **Info:** 0 errors, 30 files validated
-- **Last Success:** 2026-11-20 10:19:57
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:19
+- **Generator:** 11.1.0

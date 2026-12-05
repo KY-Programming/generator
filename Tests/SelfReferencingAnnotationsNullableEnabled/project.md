@@ -14,7 +14,7 @@ Tests TypeScript generation of self-referencing types (direct, through a list an
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\SelfReferencingAnnotationsNullableEnabled\SelfReferencingAnnotationsNullableEnabled.csproj msbuild set -output=$\Tests\SelfReferencingAnnotationsNullableEnabled\ load -assembly=$\Tests\SelfReferencingAnnotationsNullableEnabled\bin\Debug\net10.0\SelfReferencingAnnotationsNullableEnabled.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\SelfReferencingAnnotationsNullableEnabled\SelfReferencingAnnotationsNullableEnabled.csproj msbuild set -output=$\Tests\SelfReferencingAnnotationsNullableEnabled\ load -assembly=$\Tests\SelfReferencingAnnotationsNullableEnabled\bin\Debug\net11.0\SelfReferencingAnnotationsNullableEnabled.dll fluent annotation
 ```
 
 ## Output
@@ -30,9 +30,9 @@ readid -solution=*Undefined* -project=$\Tests\SelfReferencingAnnotationsNullable
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:20:10
-- **Duration:** 6.4s
+- **Last Build:** 2026-12-05 09:09:18
+- **Duration:** 5.2s
 - **Status:** Success
 - **Info:** 0 errors, 3 files validated
-- **Last Success:** 2026-11-20 10:20:10
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:18
+- **Generator:** 11.1.0

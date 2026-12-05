@@ -14,7 +14,7 @@ Tests the strict mode with nullable reference types enabled, as a matrix of clas
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\StrictAnnotationsNullableEnabled\StrictAnnotationsNullableEnabled.csproj msbuild set -output=$\Tests\StrictAnnotationsNullableEnabled\ load -assembly=$\Tests\StrictAnnotationsNullableEnabled\bin\Debug\net10.0\StrictAnnotationsNullableEnabled.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\StrictAnnotationsNullableEnabled\StrictAnnotationsNullableEnabled.csproj msbuild set -output=$\Tests\StrictAnnotationsNullableEnabled\ load -assembly=$\Tests\StrictAnnotationsNullableEnabled\bin\Debug\net11.0\StrictAnnotationsNullableEnabled.dll fluent annotation
 ```
 
 ## Output
@@ -31,9 +31,9 @@ readid -solution=*Undefined* -project=$\Tests\StrictAnnotationsNullableEnabled\S
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:20:04
-- **Duration:** 5.8s
+- **Last Build:** 2026-12-05 09:09:26
+- **Duration:** 5.0s
 - **Status:** Success
 - **Info:** 0 errors, 4 files validated
-- **Last Success:** 2026-11-20 10:20:04
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:26
+- **Generator:** 11.1.0

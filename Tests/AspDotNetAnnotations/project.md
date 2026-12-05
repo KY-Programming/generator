@@ -9,12 +9,12 @@
 
 # AspDotNetAnnotations
 
-The broadest test of the ASP.NET Core reader. Twenty three controllers each write their Angular service and models into their own folder, covering route templates, absolute routes, api versions carried in the route as a {version:apiVersion} token - declared, left to the default, mapped to a single action, version neutral and written as a bare major version or with a status suffix - parameters declared on the controller, POST bodies, Produces, files - returned as a FileResult or declared via ProducesResponseType - read as blob together with their file name, derived controllers, duplicate type names, generic and self referencing results, date conversion, optional properties, http types, words that are reserved in TypeScript, renaming, casing fixed on the wire, and interfaces generated instead of classes. Two SignalR hubs cover the Angular hub generator alongside them: one with a typed client interface and a callable method that carries GenerateWithRetry, so the generated service comes with its reconnect timeouts, and one carrying the hub annotation twice, which has to be written into two service and two model folders from the same build.
+The broadest test of the ASP.NET Core reader. Twenty three controllers each write their Angular service and models into their own folder, covering route templates, absolute routes, api versions carried in the route as a {version:apiVersion} token - declared, left to the default, mapped to a single action, version neutral and written as a bare major version or with a status suffix - parameters declared on the controller, POST bodies, Produces, files - returned as a FileResult or declared via ProducesResponseType - read as blob together with their file name, derived controllers, duplicate type names, generic and self referencing results, date conversion - DateTime received as Date, DateOnly and TimeOnly as Temporal.PlainDate and Temporal.PlainTime, alone, in lists and inside models -, optional properties, http types, words that are reserved in TypeScript, renaming, casing fixed on the wire, and interfaces generated instead of classes. Two SignalR hubs cover the Angular hub generator alongside them: one with a typed client interface and a callable method that carries GenerateWithRetry, so the generated service comes with its reconnect timeouts, and whose events convert the dates they deliver before passing them on, and one carrying the hub annotation twice, which has to be written into two service and two model folders from the same build.
 
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\AspDotNetAnnotations\AspDotNetAnnotations.csproj msbuild set -output=$\Tests\AspDotNetAnnotations\ load -assembly=$\Tests\AspDotNetAnnotations\bin\Debug\net10.0\AspDotNetAnnotations.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\AspDotNetAnnotations\AspDotNetAnnotations.csproj msbuild set -output=$\Tests\AspDotNetAnnotations\ load -assembly=$\Tests\AspDotNetAnnotations\bin\Debug\net11.0\AspDotNetAnnotations.dll fluent annotation
 ```
 
 ## Output
@@ -36,8 +36,9 @@ readid -solution=*Undefined* -project=$\Tests\AspDotNetAnnotations\AspDotNetAnno
     - date-model.ts `#0ab66170`
     - generic-result.ts `#f34a8b4b`
     - optional-properties-model.ts `#e593b46f`
+    - temporal-model.ts `#4c29a0b6`
 - ClientApp/src/app/date/services/
-    - date.service.ts `#205da33a`
+    - date.service.ts `#44cd6c39`
     - optional-property.service.ts `#5f9fc4fb`
 - ClientApp/src/app/default-api-version/models/
     - weather-forecast.ts `#90ae09a2`
@@ -113,17 +114,17 @@ readid -solution=*Undefined* -project=$\Tests\AspDotNetAnnotations\AspDotNetAnno
     - connection-status.ts `#0adb15bc`
     - weather-forecast.ts `#90ae09a2`
 - ClientApp/src/app/weather-hub/services/
-    - weather-forecast-hub.service.ts `#44dac908`
+    - weather-forecast-hub.service.ts `#65f3b5e1`
 
 ## Validation
 
-- validate.js `passed, 59 files validated`
+- validate.js `passed, 60 files validated`
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:19:47
-- **Duration:** 12.4s
+- **Last Build:** 2026-12-05 09:09:07
+- **Duration:** 9.7s
 - **Status:** Success
-- **Info:** 0 errors, 59 files validated
-- **Last Success:** 2026-11-20 10:19:47
-- **Generator:** 11.0.0
+- **Info:** 0 errors, 60 files validated
+- **Last Success:** 2026-12-05 09:09:07
+- **Generator:** 11.1.0

@@ -14,7 +14,7 @@ Covers the fluent `WaitFor(...)` wait: the generation polls an HTTP endpoint and
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\WatchdogFluent\WatchdogFluent.csproj msbuild set -output=$\Tests\WatchdogFluent\ load -assembly=$\Tests\WatchdogFluent\bin\Debug\net10.0\WatchdogFluent.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\WatchdogFluent\WatchdogFluent.csproj msbuild set -output=$\Tests\WatchdogFluent\ load -assembly=$\Tests\WatchdogFluent\bin\Debug\net11.0\WatchdogFluent.dll fluent annotation
 ```
 
 ## Preparation
@@ -36,9 +36,9 @@ readid -solution=*Undefined* -project=$\Tests\WatchdogFluent\WatchdogFluent.cspr
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:20:22
-- **Duration:** 11.1s
+- **Last Build:** 2026-12-05 09:09:34
+- **Duration:** 9.3s
 - **Status:** Success
 - **Info:** 0 errors, 1 file validated
-- **Last Success:** 2026-11-20 10:20:22
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:34
+- **Generator:** 11.1.0

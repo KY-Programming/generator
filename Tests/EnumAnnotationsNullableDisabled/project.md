@@ -14,7 +14,7 @@ Tests TypeScript enum generation with nullable reference types disabled, coverin
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\EnumAnnotationsNullableDisabled\EnumAnnotationsNullableDisabled.csproj msbuild set -output=$\Tests\EnumAnnotationsNullableDisabled\ load -assembly=$\Tests\EnumAnnotationsNullableDisabled\bin\Debug\net10.0\EnumAnnotationsNullableDisabled.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\EnumAnnotationsNullableDisabled\EnumAnnotationsNullableDisabled.csproj msbuild set -output=$\Tests\EnumAnnotationsNullableDisabled\ load -assembly=$\Tests\EnumAnnotationsNullableDisabled\bin\Debug\net11.0\EnumAnnotationsNullableDisabled.dll fluent annotation
 ```
 
 ## Output
@@ -43,9 +43,9 @@ readid -solution=*Undefined* -project=$\Tests\EnumAnnotationsNullableDisabled\En
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:19:51
-- **Duration:** 5.7s
+- **Last Build:** 2026-12-05 09:09:09
+- **Duration:** 5.4s
 - **Status:** Success
 - **Info:** 0 errors, 16 files validated
-- **Last Success:** 2026-11-20 10:19:51
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:09
+- **Generator:** 11.1.0

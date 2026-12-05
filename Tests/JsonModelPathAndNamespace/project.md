@@ -14,7 +14,7 @@ Tests the change of name and namespace.
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\JsonModelPathAndNamespace\JsonModelPathAndNamespace.csproj msbuild set -output=$\Tests\JsonModelPathAndNamespace\ load -assembly=$\Tests\JsonModelPathAndNamespace\bin\Debug\net10.0\JsonModelPathAndNamespace.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\JsonModelPathAndNamespace\JsonModelPathAndNamespace.csproj msbuild set -output=$\Tests\JsonModelPathAndNamespace\ load -assembly=$\Tests\JsonModelPathAndNamespace\bin\Debug\net11.0\JsonModelPathAndNamespace.dll fluent annotation
 ```
 
 ## Output
@@ -29,9 +29,9 @@ readid -solution=*Undefined* -project=$\Tests\JsonModelPathAndNamespace\JsonMode
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:19:58
-- **Duration:** 7.2s
+- **Last Build:** 2026-12-05 09:09:15
+- **Duration:** 6.6s
 - **Status:** Success
 - **Info:** 0 errors, 2 files validated
-- **Last Success:** 2026-11-20 10:19:58
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:15
+- **Generator:** 11.1.0

@@ -14,7 +14,7 @@ Tests TypeScript generation with mixed nullable reference type contexts, ensurin
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\NullableEnabledMixedWithNullableDisabled\NullableEnabledMixedWithNullableDisabled.csproj msbuild set -output=$\Tests\NullableEnabledMixedWithNullableDisabled\ load -assembly=$\Tests\NullableEnabledMixedWithNullableDisabled\bin\Debug\net10.0\NullableEnabledMixedWithNullableDisabled.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\NullableEnabledMixedWithNullableDisabled\NullableEnabledMixedWithNullableDisabled.csproj msbuild set -output=$\Tests\NullableEnabledMixedWithNullableDisabled\ load -assembly=$\Tests\NullableEnabledMixedWithNullableDisabled\bin\Debug\net11.0\NullableEnabledMixedWithNullableDisabled.dll fluent annotation
 ```
 
 ## Output
@@ -29,9 +29,9 @@ readid -solution=*Undefined* -project=$\Tests\NullableEnabledMixedWithNullableDi
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:20:00
-- **Duration:** 6.4s
+- **Last Build:** 2026-12-05 09:09:15
+- **Duration:** 5.2s
 - **Status:** Success
 - **Info:** 0 errors, 2 files validated
-- **Last Success:** 2026-11-20 10:20:00
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:15
+- **Generator:** 11.1.0

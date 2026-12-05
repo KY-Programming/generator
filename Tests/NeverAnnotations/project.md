@@ -21,9 +21,9 @@ Covers GenerateNever: a type marked with it must never end up in the output. Ref
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:19:58
-- **Duration:** 5.6s
+- **Last Build:** 2026-12-05 09:09:17
+- **Duration:** 5.8s
 - **Status:** Success
 - **Info:** 0 errors, 1 file validated
-- **Last Success:** 2026-11-20 10:19:58
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:17
+- **Generator:** 11.1.0

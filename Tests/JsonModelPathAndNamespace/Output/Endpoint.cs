@@ -4,7 +4,7 @@ using System.CodeDom.Compiler;
 
 namespace KY.Generator.Tests.Json
 {
-    [GeneratedCode("KY.Generator", "11.0.0.0")]
+    [GeneratedCode("KY.Generator", "11.1.0.0")]
     public partial class Endpoint
     {
         public string Url { get; set; }

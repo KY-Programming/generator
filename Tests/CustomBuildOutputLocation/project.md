@@ -14,7 +14,7 @@ Covers GenerateAngularModel output path control: the assembly level default, a n
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\CustomBuildOutputLocation\CustomBuildOutputLocation.csproj msbuild set -output=$\Tests\CustomBuildOutputLocation\ load -assembly=$\Tests\CustomBuildOutputLocation\bin\Debug\net10.0\CustomBuildOutputLocation.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\CustomBuildOutputLocation\CustomBuildOutputLocation.csproj msbuild set -output=$\Tests\CustomBuildOutputLocation\ load -assembly=$\Tests\CustomBuildOutputLocation\bin\Debug\net11.0\CustomBuildOutputLocation.dll fluent annotation
 ```
 
 ## Output
@@ -33,9 +33,9 @@ readid -solution=*Undefined* -project=$\Tests\CustomBuildOutputLocation\CustomBu
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:19:53
-- **Duration:** 5.5s
+- **Last Build:** 2026-12-05 09:09:03
+- **Duration:** 4.0s
 - **Status:** Success
 - **Info:** 0 errors, 4 files validated
-- **Last Success:** 2026-11-20 10:19:53
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:03
+- **Generator:** 11.1.0

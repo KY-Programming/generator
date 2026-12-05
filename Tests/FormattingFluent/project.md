@@ -14,7 +14,7 @@ Covers the formatting configuration of the fluent API in four runs of one build:
 ## Parameters
 
 ```
-readid -solution=*Undefined* -project=$\Tests\FormattingFluent\FormattingFluent.csproj msbuild set -output=$\Tests\FormattingFluent\ load -assembly=$\Tests\FormattingFluent\bin\Debug\net10.0\FormattingFluent.dll fluent annotation
+readid -solution=*Undefined* -project=$\Tests\FormattingFluent\FormattingFluent.csproj msbuild set -output=$\Tests\FormattingFluent\ load -assembly=$\Tests\FormattingFluent\bin\Debug\net11.0\FormattingFluent.dll fluent annotation
 ```
 
 ## Output
@@ -38,9 +38,9 @@ readid -solution=*Undefined* -project=$\Tests\FormattingFluent\FormattingFluent.
 
 ## Status
 
-- **Last Build:** 2026-11-20 10:19:54
-- **Duration:** 7.8s
+- **Last Build:** 2026-12-05 09:09:12
+- **Duration:** 7.4s
 - **Status:** Success
 - **Info:** 0 errors, 9 files validated
-- **Last Success:** 2026-11-20 10:19:54
-- **Generator:** 11.0.0
+- **Last Success:** 2026-12-05 09:09:12
+- **Generator:** 11.1.0
